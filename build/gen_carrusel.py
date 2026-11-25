@@ -1,5 +1,5 @@
 ﻿# -*- coding: utf-8 -*-
-"""Genera el carrusel de lanzamiento de la Agenda CumpliFix.
+"""Genera el carrusel de lanzamiento de la Agenda CUMPLIFIX, S.C..
 
 Produce las láminas en tres proporciones desde una sola definición de contenido:
   LinkedIn   1080x1350

@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Ensambla el sitio: inyecta datos y assets en las plantillas y escribe la raíz del repo."""
 import json, os, datetime as dt
 
@@ -28,8 +28,11 @@ hoy = dt.date.today()
 fecha = "{} de {} de {}".format(hoy.day, MESES[hoy.month - 1], hoy.year)
 
 plantilla = leer("plantilla.html")
-LINK_2027 = ('<a class="link2027" href="pronostico-2027.html"><b>NUEVO</b>'
-             'Ver posible calendario 2027 →</a>')
+LINK_2027 = ('<div class="aviso2027"><p><b>2027 ya viene.</b> Consulta el posible calendario de días '
+             'inhábiles y ventanas de validación mientras la CONDUSEF publica el oficial.</p>'
+             '<div class="aviso2027-acc"><a class="btn btn-light btn-sm" href="pronostico-2027.html">'
+             'Ver calendario 2027</a><a class="aviso2027-red" data-efem href="#" target="_blank" rel="noopener">'
+             'Avísame cuando salga el oficial →</a></div></div>')
 n1 = escribir("index.html", plantilla
               .replace("<!--BARRA_PRONOSTICO-->", "").replace("<!--SECCION_PRONOSTICO-->", "")
               .replace("<!--LINK_OTRO_ANIO-->", LINK_2027)

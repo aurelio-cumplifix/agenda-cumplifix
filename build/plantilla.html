@@ -336,6 +336,9 @@ input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue);cursor:poin
   border:1px solid #FBD5DD;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .anualfoot .t{flex:1;min-width:260px;font-size:13.5px;color:#7F1D33}
 .anualfoot .t b{display:block;font-size:15px;color:var(--bad);margin-bottom:3px}
+.anualfoot.neutro{background:#F4F7FE;border-color:#D9E2FB}
+.anualfoot.neutro .t{color:var(--ink)}
+.anualfoot.neutro .t b{color:var(--blue)}
 
 /* ---------- Descarga ---------- */
 .dl{margin-top:20px;padding:28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
@@ -733,6 +736,50 @@ h1,h2,h3{letter-spacing:-.025em}
   background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
 .link2027 b{font-size:10.5px;letter-spacing:.06em;background:#FFE8B3;color:#7C4A03;padding:3px 8px;border-radius:999px}
 .link2027:hover{background:rgba(255,255,255,.18)}
+.aviso2027{margin-top:18px;max-width:560px;padding:14px 16px;border-radius:16px;color:#fff;
+  background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.aviso2027 p{margin:0;font-size:14.5px;line-height:1.5}
+.aviso2027-acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
+.aviso2027-red{color:#fff;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.aviso2027-red:hover{text-decoration-thickness:2px}
+/* Menú en pantallas angostas */
+.navmenu{display:none;margin-left:auto;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;
+  border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1 var(--fb);cursor:pointer}
+.navmenu i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px;
+  box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+.navmenu[aria-expanded="true"] i{box-shadow:none;background:transparent;position:relative}
+.navmenu[aria-expanded="true"] i::before,.navmenu[aria-expanded="true"] i::after{content:"";position:absolute;
+  left:0;top:0;width:16px;height:2px;background:currentColor;border-radius:2px;transform:rotate(45deg)}
+.navmenu[aria-expanded="true"] i::after{transform:rotate(-45deg)}
+@media(max-width:1040px){
+  .navmenu{display:inline-flex}
+  .navin{position:relative}
+  .nav.abierto .navlinks{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(11,20,48,.08);padding:6px 14px 12px}
+  .nav.abierto .navlinks a{padding:13px 4px;font-size:15px;border-bottom:1px solid var(--line2)}
+  .nav.abierto .navlinks a:last-child{border-bottom:0}
+}
+/* Tabla de obligaciones como tarjetas en el celular */
+@media(max-width:680px){
+  .tblwrap{border:0;border-radius:0;overflow:visible}
+  table.obls{min-width:0;font-size:13.5px}
+  table.obls colgroup,table.obls thead{display:none}
+  table.obls,table.obls tbody{display:block}
+  table.obls tr{display:grid;grid-template-columns:34px 1fr auto;gap:4px 10px;align-items:start;
+    border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  table.obls td{display:block;padding:0;border:0}
+  table.obls td:nth-child(1){grid-row:1 / span 2}
+  table.obls td:nth-child(2){display:none}
+  table.obls td:nth-child(3){grid-column:2;grid-row:1}
+  table.obls td:nth-child(8){grid-column:3;grid-row:1 / span 2;text-align:right}
+  table.obls td:nth-child(4){grid-column:2 / 3;grid-row:2}
+  table.obls td:nth-child(5),table.obls td:nth-child(6),table.obls td:nth-child(7){grid-column:2 / 4;font-size:12.5px}
+  table.obls td:nth-child(5)::before{content:"Periodicidad: ";color:var(--muted)}
+  table.obls td:nth-child(6)::before{content:"Periodo que se reporta: ";color:var(--muted)}
+  table.obls td:nth-child(7){font-weight:700;color:var(--ink)}
+  table.obls td:nth-child(7)::before{content:"Fecha límite: ";font-weight:400;color:var(--muted)}
+  table.obls td[colspan]{grid-column:1 / -1}
+}
 .pronbar{background:#FFF4DB;color:#7C4A03;border-bottom:1px solid #F3D9A0;font-size:13.5px;
   text-align:center;padding:10px 16px;line-height:1.45}
 .pronbar a{color:#7C4A03;font-weight:700}
@@ -774,7 +821,9 @@ h1,h2,h3{letter-spacing:-.025em}
     <a href="#obligaciones">Obligaciones</a>
     <a href="https://cumplifix.com/#servicios">Servicios</a>
     <a href="https://cumplifix.com/recursos/multas-condusef/">Guía de multas</a>
+    <a href="pronostico-2027.html">Calendario 2027</a>
   </div>
+  <button class="navmenu" type="button" aria-expanded="false" aria-label="Abrir menú"><i></i>Menú</button>
   <a class="navcta" href="#contacto">Hablemos</a>
 </div></nav>
 
@@ -1787,12 +1836,16 @@ function estadoMes(m){
   return {k:k,pct:pct,obl:obl,hechas:hechas,cerrado:cerrado};
 }
 const ETQ={ok:["e-ok","✓ Cumplido"],open:["e-open","⏳ Abierta"],part:["e-part","◑ Parcial"],
-           risk:["e-risk","⚠ Sin marcar"],next:["e-next","◔ Próxima"],fut:["e-fut","· No abre"]};
+           risk:["e-risk","⚠ Sin marcar"],closed:["e-fut","Cerrada"],next:["e-next","◔ Próxima"],fut:["e-fut","· No abre"]};
 function pintarAnual(){
   let cerradas=0, oblCerradas=0, pendientes=0, expuesto=0;
+  // Hasta que marque algo de una ventana ya cerrada, el semáforo no acusa riesgo
+  const nuevo=!DATA.meses.some(m=>obligacionesDe(m).some(o=>o.cierre<HOY&&HECHAS.has(idObl(m.mes,o))));
   const seg=[];
   const html=DATA.meses.map(m=>{
-    const e=estadoMes(m), et=ETQ[e.k];
+    const e=estadoMes(m);
+    if(nuevo && e.k==="risk") e.k="closed";
+    const et=ETQ[e.k];
     if(e.k!=="fut"){
       const c=e.obl.filter(o=>o.cierre<HOY);
       oblCerradas+=c.length;
@@ -1812,17 +1865,21 @@ function pintarAnual(){
     b=>b.onclick=()=>{calMes=+b.dataset.m;refrescarMes();
       document.getElementById("obligaciones").scrollIntoView({behavior:"smooth"});});
 
-  const col={ok:"var(--ok)",open:"var(--warn)",part:"#EA7317",risk:"var(--bad)",next:"var(--blue)",fut:"#CBD5E1"};
+  const col={closed:"#94A3B8",ok:"var(--ok)",open:"var(--warn)",part:"#EA7317",risk:"var(--bad)",next:"var(--blue)",fut:"#CBD5E1"};
   document.getElementById("anBarra").innerHTML=seg.map(k=>'<i style="flex:1;background:'+col[k]+'"></i>').join("");
   document.getElementById("anCerradas").textContent=oblCerradas;
   document.getElementById("anCerradasSub").textContent="obligaciones con fecha ya vencida";
 
   const r=document.getElementById("anRiesgo"), t=document.getElementById("anRiesgoTxt");
-  if(pendientes===0 && oblCerradas>0){
+  r.closest(".anualfoot").classList.toggle("neutro",nuevo);
+  if(nuevo){
+    r.textContent="Marca en la tabla lo que ya presentaste";
+    t.textContent="Así verás qué meses de "+anio+" quedaron cubiertos. Para las "+oblCerradas+" obligaciones con ventana ya cerrada, lo que te respalda ante un requerimiento es el acuse; si no lo tienes localizado, un Checkup lo revisa contigo.";
+  } else if(pendientes===0 && oblCerradas>0){
     r.textContent="Vas al corriente en lo que llevas marcado";
     t.textContent="Aun así, lo que sostiene un cumplimiento no es la memoria: es el acuse. Un Checkup verifica que exista evidencia documental de cada una de las "+oblCerradas+" obligaciones ya vencidas de "+anio+".";
   } else {
-    r.textContent=pendientes+" obligaciones vencidas sin marcar · multas desde "+money0(expuesto)+" en conjunto (piso legal; la autoridad individualiza)";
+    r.textContent=pendientes+" obligaciones de ventanas cerradas sin marcar · multas desde "+money0(expuesto)+" en conjunto (piso legal; la autoridad individualiza)";
     t.textContent="Son ventanas de "+anio+" que ya cerraron. No se pueden validar en tiempo: lo único que las sostiene ante un requerimiento es el acuse. Si no lo tienes localizado, conviene revisarlo antes de que la autoridad pregunte.";
   }
 }
@@ -2346,6 +2403,20 @@ document.getElementById("calPrev").onclick=()=>{if(calMes>1){calMes--;refrescarM
 document.getElementById("calNext").onclick=()=>{if(calMes<12){calMes++;refrescarMes();}};
 document.getElementById("btnPdf").href=CONFIG.pdf;
 document.getElementById("btnEfem").href=CONFIG.efemerides;
+Array.prototype.forEach.call(document.querySelectorAll("[data-efem]"),a=>a.href=CONFIG.efemerides);
+(function(){
+  const nav=document.querySelector(".nav"), b=nav&&nav.querySelector(".navmenu");
+  if(!b) return;
+  const cerrar=()=>{nav.classList.remove("abierto");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Abrir menú");};
+  b.addEventListener("click",()=>{
+    const abre=!nav.classList.contains("abierto");
+    nav.classList.toggle("abierto",abre);
+    b.setAttribute("aria-expanded",String(abre));
+    b.setAttribute("aria-label",abre?"Cerrar menú":"Abrir menú");
+  });
+  nav.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",cerrar));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+})();
 document.getElementById("btnIcs").onclick=generarIcs;
 document.getElementById("btnCsv").onclick=generarCsv;
 document.getElementById("btnWa").onclick=compartirWa;

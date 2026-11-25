@@ -141,13 +141,13 @@ p.sub{font-size:7.6pt;color:#5B6B84;margin:0 0 8px}
 
 
 def encabezado(titulo, derecha_top, derecha):
-    return ('<div class="hd"><img src="%s"><div class="t"><b>CumpliFix S.C. · Agenda de Cumplimiento CONDUSEF %d</b>'
+    return ('<div class="hd"><img src="%s"><div class="t"><b>CUMPLIFIX, S.C. · Agenda de Cumplimiento CONDUSEF %d</b>'
             '<span>%s</span></div><div class="r">%s<b>%s</b></div></div>'
             % (LOGO, ANIO, titulo, derecha_top, derecha))
 
 
 def pie(n):
-    return ('<div class="ft"><span>CumpliFix S.C. · Cumple tus metas, nosotros tu cumplimiento</span>'
+    return ('<div class="ft"><span>CUMPLIFIX, S.C. · Cumple tus metas, nosotros tu cumplimiento</span>'
             '<span>info@cumplifix.com · 55-7146-2367 · agenda.cumplifix.com</span>'
             '<span>%s</span></div>' % n)
 
@@ -165,7 +165,7 @@ P.append('<div class="page"><div class="cover"><div><img src="%s">'
          '<div class="stats"><div><b>%d</b><span>obligaciones en el año</span></div>'
          '<div><b>%d</b><span>registros CONDUSEF</span></div>'
          '<div><b>%s</b><span>UMAs de exposición mínima</span></div></div></div>'
-         '<div><div class="lema">CumpliFix S.C.<span>Cumple tus metas, nosotros tu cumplimiento</span></div>'
+         '<div><div class="lema">CUMPLIFIX, S.C.<span>Cumple tus metas, nosotros tu cumplimiento</span></div>'
          '<div style="font-size:7.4pt;opacity:.75;margin-top:10px">info@cumplifix.com · 55-7146-2367 · '
          'www.cumplifix.com · Actualizada al %s</div></div></div></div>'
          % (LOGO, ANIO, tot_obl, len(D["sistemas"]), format(tot_umas, ","), HOYTXT))
@@ -257,11 +257,11 @@ P.append('<div class="page">' + encabezado("Fuentes, supuestos y trazabilidad", 
          'conocer los días de 2026 en que cerrará sus puertas y suspenderá operaciones. Se contrastó además el texto '
          'literal de los artículos 136, 143, 158, 160 y 161 de la Disposición.</p>'
          '<h3>Aplicabilidad por sector</h3><p>La aplicabilidad por sector sigue el artículo 3 de la Disposición y '
-         'el criterio técnico de CumpliFix S.C. Su alcance en cada caso depende de la autorización y los productos '
+         'el criterio técnico de CUMPLIFIX, S.C. Su alcance en cada caso depende de la autorización y los productos '
          'de la institución.</p>'
          '<h3>Aviso</h3><p>Este documento es información de carácter general con fines preventivos. No sustituye '
          'la consulta directa de las disposiciones vigentes ni la asesoría profesional sobre el caso concreto. '
-         'CumpliFix S.C. no asume responsabilidad por decisiones tomadas exclusivamente con base en este contenido.</p>'
+         'CUMPLIFIX, S.C. no asume responsabilidad por decisiones tomadas exclusivamente con base en este contenido.</p>'
          '<h3>Versión siempre actualizada</h3><p>Consulta el estado del día, el semáforo anual de cumplimiento y '
          'la agenda personalizada por sector en <b>agenda.cumplifix.com</b>. Ahí puedes exportar el calendario a '
          'tu agenda electrónica y descargar la lista de verificación mensual.</p>'

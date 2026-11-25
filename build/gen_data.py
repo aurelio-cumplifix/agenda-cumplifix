@@ -149,7 +149,7 @@ FR_III  = ["banca","sofom_enr","sofom_er","eacp","uniones","ifpe","ifc"]   # REC
 # y el art. 4 fr. XVI de la Ley Fintech define ese género como comprensivo de IFC e IFPE.
 # Leído al pie de la letra, el REDECO alcanzaría también a las IFPE.
 #
-# Confirmado por CumpliFix S.C. el 30 de julio de 2026: la redacción de la Disposición es
+# Confirmado por CUMPLIFIX, S.C. el 30 de julio de 2026: la redacción de la Disposición es
 # defectuosa en este punto y, en los hechos, la obligación no se le requiere a las
 # Instituciones de Fondos de Pago Electrónico. Se excluyen del REDECO. Las IFC se
 # mantienen, porque su operación sí supone intermediación de financiamiento y, por
@@ -159,7 +159,7 @@ FR_V    = ["sofom_enr","eacp","uniones"]                                    # RE
 SOLO_EN = ["sofom_enr"]                                                     # SIPRES caps. V y VI
 SEGUROS = ["seguros"]                                                       # RESBA
 
-# Rangos de sanción en UMAs. El piso proviene de la Agenda CumpliFix; el techo,
+# Rangos de sanción en UMAs. El piso proviene de la Agenda CUMPLIFIX, S.C.; el techo,
 # de los rangos de la LPDUSF art. 94 / LTOSF art. 41. PENDIENTE DE VALIDACIÓN
 # la correspondencia fracción por fracción.
 CATALOGO = [
@@ -174,13 +174,13 @@ CATALOGO = [
               "cobranza que la entidad conozca, capte, reciba o atienda por cualquier medio.",
          periodicidad="Mensual", periodo="anterior", hito="validacion",
          umas=200, umas_max=2000, sancionador="LTOSF art. 41",
-         verif="literal", sectores=REDECO_SEC, aplic="fr. III · criterio CumpliFix S.C."),
+         verif="literal", sectores=REDECO_SEC, aplic="fr. III · criterio CUMPLIFIX, S.C."),
     dict(art="Art. 130", sistema="REDECO", obl="Registro y actualización de despachos de cobranza",
          desc="Mantener actualizada en el REDECO la información de los despachos de "
               "cobranza contratados, o señalar que no se cuenta con éstos.",
          periodicidad="Mensual", periodo="anterior", hito="validacion",
          umas=200, umas_max=2000, sancionador="LTOSF art. 41",
-         verif="art12", sectores=REDECO_SEC, aplic="fr. III · criterio CumpliFix S.C."),
+         verif="art12", sectores=REDECO_SEC, aplic="fr. III · criterio CUMPLIFIX, S.C."),
     dict(art="Art. 160", sistema="REUS", obl="Aviso de publicidad dirigida",
          desc="Informar o validar si la publicidad se realiza directamente o a traves de un "
               "tercero, los medios de contacto que se utilizaran y la base de datos de los "
