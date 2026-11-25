@@ -686,6 +686,8 @@ h1,h2,h3{letter-spacing:-.025em}
 .navlinks a:hover{color:var(--ink);opacity:1}
 .navcta{background:var(--blue);color:#fff;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px}
 .navcta:hover{background:var(--blue-d);box-shadow:none}
+.navcta{white-space:nowrap}.cta-short{display:none}
+@media(max-width:420px){.cta-long{display:none}.cta-short{display:inline}.navmenu-t{display:none}.navmenu{padding:0 10px}.navcta{padding:9px 14px}}
 /* Botones en píldora */
 .btn{border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;min-height:48px}
 .btn-sm{border-radius:999px;padding:9px 16px;min-height:0;font-size:13.5px}
@@ -742,6 +744,49 @@ h1,h2,h3{letter-spacing:-.025em}
 .aviso2027-acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:12px}
 .aviso2027-red{color:#fff;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .aviso2027-red:hover{text-decoration-thickness:2px}
+/* ¿Qué te preocupa hoy? */
+.preoc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;padding:26px}
+.preoc-ops{display:flex;flex-direction:column;gap:8px}
+.preoc-op{text-align:left;min-height:44px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font:600 14px/1.35 var(--fb);cursor:pointer;transition:border-color .2s,background .2s}
+.preoc-op:hover{border-color:var(--blue)}
+.preoc-op[aria-pressed="true"]{background:#EEF2FF;border-color:var(--blue);color:var(--blue)}
+.preoc-det{background:#F7F9FE;border:1px solid #E1E8FA;border-radius:16px;padding:22px;align-self:start;
+  position:sticky;top:76px}
+.preoc-det h3{font-size:19px;margin:6px 0 8px;letter-spacing:-.02em}
+.preoc-det p{color:#3A4560;font-size:14.5px;line-height:1.6;margin:0 0 14px}
+.preoc-det .s{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.preoc-det .s a{color:inherit}
+@media(max-width:860px){.preoc{grid-template-columns:1fr;padding:18px}.preoc-det{position:static;scroll-margin-top:76px}}
+@media(prefers-reduced-motion:reduce){.preoc-op{transition:none}}
+/* Atendemos a / Aliados */
+.respaldo{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:16px;margin-top:4px;
+  display:grid;gap:6px;font-size:14px;color:#3A4560;line-height:1.55}
+.respaldo p{max-width:none;margin:0;font-size:14px}
+.respaldo b{color:var(--ink);margin-right:6px}
+.info .lbl{display:inline-block;min-width:74px;color:var(--muted);font-size:12.5px}
+/* Reto CONDUSEF */
+.reto{padding:28px}
+.reto-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:18px}
+.reto-top h2{font-size:22px;margin:3px 0 4px}
+.reto-top p{margin:0;color:var(--muted);font-size:14px}
+.reto-prog{font:700 13px/1 var(--fb);color:var(--muted);font-variant-numeric:tabular-nums}
+.reto-q{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 14px;max-width:62ch}
+.reto-ops{display:grid;gap:8px;max-width:640px}
+.reto-op{text-align:left;min-height:44px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font:500 14.5px/1.4 var(--fb);cursor:pointer}
+.reto-op:hover:not(:disabled){border-color:var(--blue)}
+.reto-op:disabled{cursor:default}
+.reto-op.bien{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.reto-op.mal{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.reto-exp{margin-top:14px;max-width:640px;padding:14px 16px;border-radius:12px;background:#F7F9FE;
+  border:1px solid #E1E8FA;font-size:14px;line-height:1.55;color:#3A4560}
+.reto-exp b{color:var(--ink)}
+.reto-exp .fund{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.reto-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.reto-fin h3{font-size:24px;margin:4px 0 6px;letter-spacing:-.02em}
+.reto-fin p{color:#3A4560;font-size:14.5px;max-width:60ch}
+.reto-nota{font-size:12px;color:var(--muted);margin-top:14px}
 /* Menú en pantallas angostas */
 .navmenu{display:none;margin-left:auto;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;
   border-radius:999px;background:transparent;color:var(--ink);font:600 14px/1 var(--fb);cursor:pointer}
@@ -823,8 +868,8 @@ h1,h2,h3{letter-spacing:-.025em}
     <a href="https://cumplifix.com/recursos/multas-condusef/">Guía de multas</a>
     <a href="pronostico-2027.html">Calendario 2027</a>
   </div>
-  <button class="navmenu" type="button" aria-expanded="false" aria-label="Abrir menú"><i></i>Menú</button>
-  <a class="navcta" href="#contacto">Hablemos</a>
+  <button class="navmenu" type="button" aria-expanded="false" aria-label="Abrir menú"><i></i><span class="navmenu-t">Menú</span></button>
+  <a class="navcta" href="#contacto" aria-label="Agenda 20 minutos">Agenda 20<span class="cta-long">&nbsp;minutos</span><span class="cta-short">&nbsp;min</span></a>
 </div></nav>
 
 <header class="hero" id="hoy">
@@ -1003,10 +1048,10 @@ h1,h2,h3{letter-spacing:-.025em}
       <div>UMA aplicable: <b id="umaTxt">—</b> diaria</div>
     </div>
     <div class="acciones">
-      <button class="btn btn-ghost btn-sm" id="btnIcs">📅 Agregar todo a mi calendario (.ics)</button>
-      <button class="btn btn-ghost btn-sm" id="btnCsv">⬇ Descargar checklist del mes (CSV)</button>
-      <button class="btn btn-ghost btn-sm" id="btnWa">💬 Compartir el estado de hoy</button>
-      <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 Imprimir para el expediente</button>
+      <button class="btn btn-ghost btn-sm" id="btnIcs">Agregar todo a mi calendario (.ics)</button>
+      <button class="btn btn-ghost btn-sm" id="btnCsv">Descargar checklist del mes (CSV)</button>
+      <button class="btn btn-ghost btn-sm" id="btnWa">Compartir el estado de hoy</button>
+      <button class="btn btn-ghost btn-sm" onclick="window.print()">Imprimir para el expediente</button>
     </div>
   </section>
 
@@ -1062,13 +1107,19 @@ h1,h2,h3{letter-spacing:-.025em}
     </div>
   </section>
 
-  <!-- DOLORES -->
+  <!-- RETO CONDUSEF -->
+  <section class="card reto" id="reto" aria-live="polite"></section>
+
+  <!-- ¿QUÉ TE PREOCUPA HOY? -->
   <div class="sec-h">
-    <h2>¿Te suena alguna de estas?</h2>
-    <p>Son las llamadas que más recibimos. Si te pasó una, no eres el único — y casi siempre
+    <h2>¿Qué te preocupa hoy?</h2>
+    <p>Son las llamadas que más recibimos. Elige la que se parezca a tu caso: casi siempre
        tiene solución si se documenta a tiempo.</p>
   </div>
-  <section class="dolores" id="dolores"></section>
+  <section class="card preoc" id="dolores">
+    <div class="preoc-ops" role="group" aria-label="Situaciones frecuentes"></div>
+    <div class="preoc-det"></div>
+  </section>
 
   <!-- SERVICIOS: viven en cumplifix.com -->
   <section class="card masfirma" id="servicios">
@@ -1083,6 +1134,10 @@ h1,h2,h3{letter-spacing:-.025em}
       <a href="https://cumplifix.com/servicios/simulafix/">SIMULAFIX <span>Simulacro de supervisión</span></a>
       <a href="https://cumplifix.com/#servicios">Todos los servicios <span>De la constitución a la defensa</span></a>
     </div>
+    <div class="respaldo">
+      <p><b>Atendemos a</b> SOFOM · SOFIPO · SOCAP · Uniones de crédito · Fintech (IFPE e IFC) · Aseguradoras · Bancos</p>
+      <p><b>Aliados</b> ANIFE · ASOFOM · AFICO · UNIFIMEX · ASONOC · PROMEFIN México · <a href="https://cumplifix.com/#equipo">Quiénes somos</a></p>
+    </div>
   </section>
 
   <!-- CONTACTO -->
@@ -1093,9 +1148,9 @@ h1,h2,h3{letter-spacing:-.025em}
       <p class="lead">Cuéntanos qué sistema te está costando trabajo y en un día hábil te respondemos
          con un diagnóstico preliminar, sin compromiso.</p>
       <ul class="info">
-        <li>✉️ <b><a href="mailto:info@cumplifix.com">info@cumplifix.com</a></b></li>
-        <li>📱 <b><a href="https://wa.me/525571462367" target="_blank" rel="noopener">55-7146-2367</a></b> · WhatsApp</li>
-        <li>🌐 <b><a href="https://www.cumplifix.com" target="_blank" rel="noopener">www.cumplifix.com</a></b></li>
+        <li><span class="lbl">Correo</span> <b><a href="mailto:info@cumplifix.com">info@cumplifix.com</a></b></li>
+        <li><span class="lbl">WhatsApp</span> <b><a href="https://wa.me/525571462367" target="_blank" rel="noopener">55-7146-2367</a></b></li>
+        <li><span class="lbl">Sitio</span> <b><a href="https://www.cumplifix.com" target="_blank" rel="noopener">www.cumplifix.com</a></b></li>
       </ul>
     </div>
     <form id="formContacto">
@@ -1115,7 +1170,7 @@ h1,h2,h3{letter-spacing:-.025em}
       <label class="check"><input type="checkbox" name="no_publicidad" value="NO acepta publicidad (negativa)"><span><b>NO</b> acepto que mis datos se utilicen para el envío de publicidad, promociones o mercadotecnia (finalidad secundaria).</span></label>
       <label class="check"><input type="checkbox" name="aviso_privacidad" value="Aceptado" required><span>He leído y acepto el <a href="https://cumplifix.com/aviso-de-privacidad.html">Aviso de Privacidad</a> y autorizo el
         tratamiento de mis datos personales para ser contactado por CUMPLIFIX, S.C.</span></label>
-      <button class="btn btn-primary" type="submit" style="width:100%">Hablar con un especialista</button>
+      <button class="btn btn-primary" type="submit" style="width:100%">Enviar solicitud</button>
       <p class="resp">Te respondemos en un día hábil.</p>
       <div class="msg" id="msgContacto"></div>
     </form>
@@ -1930,18 +1985,34 @@ const DOLORES=[
 const SERVICIOS=["CUMPLIFIX, S.C. 360","Checkup CUMPLIFIX, S.C.","EVALUAFIX","SIMULAFIX","CumpliLex","Compliance Docs","Master UNE","CUMPLIFIX, S.C. Incuba","EduFix","PLD/FT","Academia CUMPLIFIX, S.C.","Efemérides del Cumplimiento"].map(n=>({n:n}));
 const SERV_URL={"CUMPLIFIX, S.C. 360":"https://cumplifix.com/servicios/cumplifix-360/","Checkup CUMPLIFIX, S.C.":"https://cumplifix.com/servicios/checkup/","SIMULAFIX":"https://cumplifix.com/servicios/simulafix/"};
 function pintarCatalogos(){
-  document.getElementById("dolores").innerHTML=DOLORES.map(d=>
-    '<div class="dolor"><div class="q">'+d.q+'</div><div class="a">'+d.a+'</div>'+
-    '<div class="s">'+(SERV_URL[d.s]?'<a href="'+SERV_URL[d.s]+'">'+d.s+' →</a>':d.s)+'</div><a class="go" href="#contacto" data-tema="'+d.t+'">Cuéntanos tu caso →</a></div>').join("");
+  const ops=document.querySelector("#dolores .preoc-ops"), det=document.querySelector("#dolores .preoc-det");
+  ops.innerHTML=DOLORES.map((d,i)=>'<button class="preoc-op" type="button" data-i="'+i+'" aria-pressed="'+(i===0)+'">'+d.q+'</button>').join("");
+  const verDolor=i=>{
+    const d=DOLORES[i];
+    det.innerHTML='<div class="eyebrow">Qué hacemos</div><h3>'+d.q+'</h3><p>'+d.a+'</p>'+
+      '<div class="s">'+(SERV_URL[d.s]?'<a href="'+SERV_URL[d.s]+'">'+d.s+' →</a>':d.s)+'</div>'+
+      '<a class="btn btn-primary" href="#contacto" data-tema="'+d.t+'">Cuéntanos tu caso</a>';
+    ops.querySelectorAll(".preoc-op").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.i===i)));
+    det.querySelector("[data-tema]").addEventListener("click",()=>elegirTema(d.t));
+  };
+  ops.addEventListener("click",e=>{
+    const b=e.target.closest(".preoc-op"); if(!b) return;
+    verDolor(+b.dataset.i);
+    // En el celular la respuesta queda debajo de la lista: se lleva a la vista
+    if(matchMedia("(max-width:860px)").matches) det.scrollIntoView({block:"start",
+      behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  });
   const temas=["Validación mensual ante CONDUSEF"].concat(SERVICIOS.map(s=>s.n))
     .concat(DOLORES.map(d=>d.t)).concat(["Otro"]);
   const sel=document.getElementById("c_tema");
   sel.innerHTML=temas.filter((v,i,a)=>a.indexOf(v)===i).map(t=>'<option>'+t+'</option>').join("");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-tema]"), a=>a.addEventListener("click",()=>{
-    const t=a.dataset.tema, s=document.getElementById("c_tema");
-    window.__origenCtx="servicio: "+t;
-    for(let i=0;i<s.options.length;i++) if(s.options[i].value===t||s.options[i].text===t){s.selectedIndex=i;break;}
-  }));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tema]"), a=>a.addEventListener("click",()=>elegirTema(a.dataset.tema)));
+  verDolor(0);
+}
+function elegirTema(t){
+  const s=document.getElementById("c_tema");
+  window.__origenCtx="servicio: "+t;
+  for(let i=0;i<s.options.length;i++) if(s.options[i].value===t||s.options[i].text===t){s.selectedIndex=i;break;}
 }
 
 /* ---------- exportaciones ---------- */
@@ -2403,6 +2474,77 @@ document.getElementById("calPrev").onclick=()=>{if(calMes>1){calMes--;refrescarM
 document.getElementById("calNext").onclick=()=>{if(calMes<12){calMes++;refrescarMes();}};
 document.getElementById("btnPdf").href=CONFIG.pdf;
 document.getElementById("btnEfem").href=CONFIG.efemerides;
+/* ---------- Reto CONDUSEF ----------
+   Reactivos verificados el 25-nov-2026 contra el texto de la Disposición en Materia de
+   Registros ante la CONDUSEF (DOF 14-10-2022). Ninguno depende de fechas de un año. */
+const RETO=[
+  {q:"¿Dentro de qué plazo se presenta cada mes, a través del PUR, la información del mes inmediato anterior?",
+   o:["Dentro de los primeros 5 días hábiles del mes","Dentro de los primeros 10 días naturales del mes","El último día hábil del mes"],c:0,
+   e:"Las validaciones mensuales (SIPRES, REUNE, RESBA, RECO, REDECO, IFIT y publicidad) se presentan dentro de los primeros 5 días hábiles de cada mes.",
+   f:"Art. 12, primer párrafo, de la Disposición en Materia de Registros ante la CONDUSEF"},
+  {q:"¿Cuándo se presenta el Informe Trimestral del REUNE?",
+   o:["Dentro de los primeros 5 días hábiles de cada mes","Dentro de los primeros 10 días hábiles de enero, abril, julio y octubre","Cualquier día del último mes del trimestre"],c:1,
+   e:"El informe trimestral tiene su propio plazo: los primeros 10 días hábiles de enero, abril, julio y octubre, con la información del trimestre anterior.",
+   f:"Art. 12, último párrafo, de la Disposición"},
+  {q:"Tus fichas técnicas no cambiaron este mes. ¿Tienes que validarlas en el IFIT?",
+   o:["No, solo si hubo cambios en los productos","Sí, se validan aunque no haya cambios","Solo una vez al año"],c:1,
+   e:"La validación se hace en cada periodo, independientemente de que la información, los productos o los servicios no hayan cambiado.",
+   f:"Art. 143 de la Disposición"},
+  {q:"¿Cuántas veces puedes contactar con publicidad personalizada al mismo usuario, del mismo producto y por el mismo medio, en 30 días naturales?",
+   o:["Una vez","Dos veces como máximo","Sin límite, si ya es cliente"],c:1,
+   e:"Está prohibido hacer más de dos actividades publicitarias del mismo producto, por el mismo medio, al mismo usuario en 30 días naturales, directamente o a través de un tercero.",
+   f:"Art. 162, fracción II, de la Disposición"},
+  {q:"¿Puedes enviar publicidad a un usuario inscrito en el REUS?",
+   o:["Sí, por mensaje de texto","Sí, si la envía un tercero contratado","No"],c:2,
+   e:"Está prohibido hacer actividades publicitarias a usuarios inscritos en el REUS. La prohibición abarca llamadas, correo, mensajería y cualquier otro medio, por sí o a través de terceros.",
+   f:"Art. 162, fracción III y párrafo siguiente, de la Disposición"}
+];
+(function(){
+  const box=document.getElementById("reto"); if(!box) return;
+  let i=0, bien=0;
+  const url=src=>"https://agenda.cumplifix.com/?utm_source="+src+"&utm_medium=social&utm_campaign=reto#reto";
+  const nivel=n=>n===RETO.length?"Auditor implacable":n>=3?"Titular en forma":"Recién llegado a la UNE";
+  const cabeza='<div class="reto-top"><div><div class="eyebrow">Reto CONDUSEF · 5 preguntas</div>'+
+    '<h2>¿Qué tanto dominas la Disposición de Registros?</h2><p>Sin registro. Cada respuesta trae su fundamento.</p></div>';
+  function pregunta(){
+    const r=RETO[i];
+    box.innerHTML=cabeza+'<div class="reto-prog">Pregunta '+(i+1)+' de '+RETO.length+'</div></div>'+
+      '<p class="reto-q">'+r.q+'</p><div class="reto-ops">'+
+      r.o.map((t,k)=>'<button class="reto-op" type="button" data-k="'+k+'">'+t+'</button>').join("")+'</div><div class="reto-slot"></div>';
+    box.querySelectorAll(".reto-op").forEach(b=>b.addEventListener("click",()=>responder(+b.dataset.k)));
+  }
+  function responder(k){
+    const r=RETO[i], ok=k===r.c; if(ok) bien++;
+    box.querySelectorAll(".reto-op").forEach(b=>{
+      b.disabled=true; const n=+b.dataset.k;
+      if(n===r.c) b.classList.add("bien"); else if(n===k) b.classList.add("mal");
+    });
+    const ult=i===RETO.length-1;
+    box.querySelector(".reto-slot").innerHTML='<div class="reto-exp"><b>'+(ok?"Correcto. ":"No exactamente. ")+'</b>'+r.e+
+      '<span class="fund">Fundamento: '+r.f+'.</span></div><div class="reto-acc">'+
+      '<button class="btn btn-primary btn-sm" type="button" data-sig>'+(ult?"Ver mi resultado":"Siguiente pregunta")+'</button></div>';
+    const sig=box.querySelector("[data-sig]");
+    sig.addEventListener("click",()=>{ i++; i<RETO.length?pregunta():final(); });
+    sig.focus({preventScroll:true});
+  }
+  function final(){
+    const txt="Saqué "+bien+" de "+RETO.length+" en el Reto CONDUSEF de CUMPLIFIX, S.C. ¿Cuánto sacas tú?";
+    box.innerHTML=cabeza+'</div><div class="reto-fin"><div class="eyebrow">Tu resultado</div>'+
+      '<h3>'+bien+' de '+RETO.length+' · '+nivel(bien)+'</h3>'+
+      '<p>'+(bien===RETO.length?"Dominas los plazos y las prohibiciones clave. El reto real es que cada mes quede el acuse.":
+        "Estas reglas son de las que más se pasan por alto. Revisa en la agenda qué te toca este mes o pregúntanos.")+'</p>'+
+      '<div class="reto-acc"><a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text='+
+        encodeURIComponent(txt+" "+url("whatsapp"))+'">Compartir por WhatsApp</a>'+
+      '<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url='+
+        encodeURIComponent(url("linkedin"))+'">Compartir en LinkedIn</a>'+
+      '<button class="btn btn-ghost btn-sm" type="button" data-otra>Volver a jugar</button></div>'+
+      '<p class="reto-nota">¿Quieres novedades y plazos en tu correo? <a href="'+CONFIG.efemerides+
+        '" target="_blank" rel="noopener">Únete a la Red CUMPLIFIX, S.C.</a> · Resultado orientativo; no constituye opinión legal.</p></div>';
+    box.querySelector("[data-otra]").addEventListener("click",()=>{i=0;bien=0;pregunta();});
+  }
+  pregunta();
+})();
+
 Array.prototype.forEach.call(document.querySelectorAll("[data-efem]"),a=>a.href=CONFIG.efemerides);
 (function(){
   const nav=document.querySelector(".nav"), b=nav&&nav.querySelector(".navmenu");
