@@ -174,6 +174,17 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
 .accion{background:#FFF6C2;border-left:4px solid var(--oro);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .accion b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6B5600;margin-bottom:2px}
 .fund{font-size:14px;color:var(--muted);margin:0 0 18px}
+.cta{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#EEF2FF;border:1.5px solid var(--blue)}
+.cta p{margin:0 0 10px;font-size:15px;color:var(--ink)}
+.cta .btn{width:100%}
+.extra{margin:0 0 14px;font-size:14px}
+.extra h3{font-size:14px;margin:0 0 8px}
+.extra .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.extra .g div{background:#F4F6FB;border-radius:10px;padding:10px 12px}
+.extra .g b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.extra ul{margin:0;padding-left:18px}
+.extra p{margin:8px 0 0;color:var(--muted)}
+@media(max-width:600px){.extra .g{grid-template-columns:1fr}}
 .regalo{margin:0 0 18px;padding:14px;border-radius:14px;background:var(--noche);color:#DCE3F7}
 .regalo figcaption{font-size:14px;margin-bottom:10px}
 .regalo figcaption b{display:block;color:var(--oro);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
@@ -256,7 +267,9 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
       <h2 id="dlgT"></h2>
       <ul id="dlgTip"></ul>
       <div class="accion"><b>Para tu área de cumplimiento</b><span id="dlgAcc"></span></div>
+      <div class="extra" id="dlgLista" hidden></div>
       <p class="fund" id="dlgF"></p>
+      <div class="cta" id="dlgCta" hidden><p id="dlgCtaT"></p><a class="btn btn-oro" id="dlgCtaB" href="#" target="_blank" rel="noopener"></a></div>
       <figure class="regalo" id="dlgRegalo" hidden>
         <figcaption><b>🎁 Tu regalo de fin de año</b>Un mensaje de Aurelio Castro para ti y tu equipo. Dale ▶ y sube el volumen.</figcaption>
         <video id="dlgVid" controls playsinline preload="none" width="720" height="720" poster="../assets/adviento/CUMPLIFIX_Adviento_regalo.jpg"></video>
@@ -401,7 +414,19 @@ function abrir(n){
   const fu = /^Arts?\./.test(d.fundamento) ? "Disposición en materia de registros ante la CONDUSEF, "+d.fundamento.replace(/^A/,"a") : d.fundamento;
   document.getElementById("dlgF").innerHTML = (/^Arts?\./.test(d.fundamento) ? "<b>Fundamento:</b> " : "") + esc(fu);
   const dl = document.getElementById("dlgDl"); dl.href = IMG+f+".jpg"; dl.setAttribute("download", f+".jpg");
-  const url = BASE+"?utm_source=whatsapp&utm_medium=social&utm_campaign=adviento#dia-"+n;
+  // Liga del día (página con su propia vista previa en WhatsApp) y llamado a la acción
+  const url = BASE+n+"/?utm_source=whatsapp&utm_medium=social&utm_campaign=adviento";
+  const cta = d.cta, caja = document.getElementById("dlgCta");
+  caja.hidden = !cta;
+  if (cta) {
+    document.getElementById("dlgCtaT").textContent = cta.texto;
+    const b = document.getElementById("dlgCtaB");
+    b.innerHTML = (cta.tipo === "wa" ? svg("message-circle") : "") + esc(cta.boton);
+    b.href = cta.tipo === "wa" ? "https://wa.me/"+WA+"?text="+encodeURIComponent(cta.mensaje+" (Lo vi en el día "+n+" del Calendario de Adviento.)") : cta.liga;
+  }
+  const lista = document.getElementById("dlgLista");
+  lista.hidden = !d.extra;
+  if (d.extra) lista.innerHTML = "<h3>"+esc(d.extra.titulo)+"</h3><div class=\"g\">"+d.extra.grupos.map(g => "<div><b>"+esc(g.t)+"</b><ul>"+g.items.map(i => "<li>"+esc(i)+"</li>").join("")+"</ul></div>").join("")+"</div>"+(d.extra.nota ? "<p>"+esc(d.extra.nota)+"</p>" : "");
   document.getElementById("dlgWa").href = "https://wa.me/?text="+encodeURIComponent("🎁 Día "+n+" del Calendario de Adviento del Cumplimiento de CUMPLIFIX, S.C.: "+d.titulo+". Ábrelo aquí: "+url);
   document.getElementById("dlgExtra").hidden = n !== 1;
   document.getElementById("dlgPdf").hidden = n !== 1;

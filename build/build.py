@@ -183,6 +183,32 @@ nadv = escribir("adviento/index.html", leer("adviento.src.html")
                 .replace("__ICONOS__", json.dumps(_ic, ensure_ascii=False, separators=(",", ":")))
                 .replace("__I_DOWNLOAD__", _svg("download")).replace("__I_WA__", _svg("message-circle"))
                 .replace("__LOGO__", logo).replace("__FAVICON__", favicon))
+# Una página por día (/adviento/N/) solo para la vista previa al compartir: título, tip e imagen de ese día.
+# Quien la abre llega a la caja en el calendario (que respeta la fecha de apertura).
+from html import escape as _esc
+for _d in _adv["dias"]:
+    _n = int(_d["dia"])
+    _t = "Día %d · %s" % (_n, _d["titulo"])
+    _desc = _d["tip"][0]
+    _img = "https://agenda.cumplifix.com/assets/adviento/og/CUMPLIFIX_Adviento_dia_%02d.jpg" % _n
+    escribir("adviento/%d/index.html" % _n, """<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%(t)s | Calendario de Adviento del Cumplimiento</title>
+<meta name="description" content="%(d)s">
+<link rel="canonical" href="https://agenda.cumplifix.com/adviento/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CUMPLIFIX, S.C."><meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://agenda.cumplifix.com/adviento/%(n)d/">
+<meta property="og:title" content="%(t)s"><meta property="og:description" content="%(d)s">
+<meta property="og:image" content="%(i)s"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="%(t)s">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%(t)s"><meta name="twitter:description" content="%(d)s"><meta name="twitter:image" content="%(i)s">
+<meta http-equiv="refresh" content="0; url=../#dia-%(n)d">
+<style>body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#0B1430;color:#fff;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#FFD700}</style>
+</head><body><p>Abriendo la caja %(n)d… <a href="../#dia-%(n)d">Ir al Calendario de Adviento</a></p></body></html>
+""" % {"t": _esc(_t), "d": _esc(_desc), "i": _img, "n": _n})
+
 # El aviso de privacidad vive en cumplifix.com (apartado XI); aviso-de-privacidad.html solo redirige.
 # Si se activa analyticsToken, hay que describir la medición en ese apartado antes de publicar.
 # El aviso de privacidad debe describir lo que el sitio realmente hace. El texto del
