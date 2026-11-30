@@ -831,6 +831,14 @@ h1,h2,h3{letter-spacing:-.025em}
 .pronbar{background:#FFF4DB;color:#7C4A03;border-bottom:1px solid #F3D9A0;font-size:13.5px;
   text-align:center;padding:10px 16px;line-height:1.45}
 .pronbar a{color:#7C4A03;font-weight:700}
+.advbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;padding:10px 16px;min-height:44px;
+  background:linear-gradient(90deg,#0B1430,#13256A);color:#F5F7FF;text-decoration:none;font-size:14px;text-align:center}
+.advbar[hidden]{display:none}
+.advbar b{color:#fff}
+.advbar-k{background:#E5484D;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 9px}
+.advbar-go{color:#FFD700;font-weight:700;white-space:nowrap}
+.advbar:hover .advbar-go{text-decoration:underline}
+@media(max-width:600px){.advbar{font-size:13px}.advbar-l{display:none}}
 .pron{padding:28px;margin-top:22px}
 .pron h2{font-size:21px;margin:3px 0 8px}
 .pron .lead2{color:var(--muted);font-size:14.5px;max-width:760px;line-height:1.55}
@@ -861,7 +869,7 @@ h1,h2,h3{letter-spacing:-.025em}
   <span class="rev-x" id="revX" title="Ocultar la barra en esta visita">✕</span>
 </div>
 
-<!--BARRA_PRONOSTICO--><nav class="nav"><div class="wrap navin">
+<!--BARRA_PRONOSTICO--><a class="advbar" href="adviento/" hidden><span class="advbar-k">Nuevo</span><span><b>Calendario de Adviento del Cumplimiento</b><span class="advbar-l">: 24 tips CONDUSEF, una caja cada día del 1 al 24 de diciembre</span></span><span class="advbar-go">Ábrelo →</span></a><nav class="nav"><div class="wrap navin">
   <a class="navhome" href="https://cumplifix.com/" aria-label="CUMPLIFIX, S.C., ir a cumplifix.com"><img src="__LOGO__" alt=""><span class="navbrand">CUMPLIFIX, S.C.</span></a>
   <div class="navlinks">
     <a href="#hoy">Hoy</a>
@@ -1330,7 +1338,7 @@ function partesMX(d){
 }
 const HOY = (window.__FECHA_SIMULADA || partesMX().fecha);
 /* Acceso al Calendario de Adviento: visible del 25 de noviembre al 6 de enero */
-(function(){const l=document.querySelector(".nav-adv");if(l&&HOY>="2026-11-25"&&HOY<="2027-01-06")l.hidden=false;})();
+(function(){const l=document.querySelector(".nav-adv");if(HOY>="2026-11-25"&&HOY<="2027-01-06"){if(l)l.hidden=false;const b=document.querySelector(".advbar");if(b)b.hidden=false;}})();
 const INHAB = new Set(DATA.inhabiles);
 const INHAB_MOT = {}; (DATA.meta.inhabiles_detalle||[]).forEach(x=>INHAB_MOT[x.fecha]=x.motivo);
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
