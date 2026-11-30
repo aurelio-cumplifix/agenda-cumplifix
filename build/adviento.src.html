@@ -66,9 +66,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;str
 .garland{position:relative;z-index:1;height:64px;margin-top:4px;overflow:hidden;pointer-events:none}
 .garland svg{position:absolute;left:0;top:0;width:100%;height:64px}
 .bulb{position:absolute;top:0;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
-  box-shadow:0 0 10px 2px currentColor;background:currentColor;animation:tw 3.2s ease-in-out infinite}
+  box-shadow:0 0 12px 3px currentColor;background:currentColor;transform-origin:50% -5px;
+  animation:chase 1.5s ease-in-out infinite,sway 2.8s ease-in-out infinite alternate}
 .bulb::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;border-radius:2px;background:#2B4A3A}
-@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes chase{0%,100%{opacity:.3;box-shadow:0 0 2px 0 currentColor}45%,60%{opacity:1;box-shadow:0 0 16px 5px currentColor}}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes flash{0%,100%{opacity:1;box-shadow:0 0 18px 6px currentColor}50%{opacity:.25;box-shadow:none}}
+.garland.flash .bulb{animation:flash .32s ease-in-out 5,sway 2.8s ease-in-out infinite alternate}
 
 /* Nieve */
 .snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -249,6 +253,7 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
       <div class="accion"><b>Para tu área de cumplimiento</b><span id="dlgAcc"></span></div>
       <p class="fund" id="dlgF"></p>
       <div class="dlg-acc">
+        <a class="btn btn-oro" id="dlgPdf" href="../assets/agenda-cumplifix-condusef-2027.pdf" download="AGENDA_DE_CUMPLIMIENTO_CUMPLIFIX_CONDUSEF_2027.pdf" hidden>__I_DOWNLOAD__Descargar agenda 2027 (PDF)</a>
         <a class="btn btn-blue" id="dlgDl" href="#" download>__I_DOWNLOAD__Descargar imagen</a>
         <a class="btn btn-wa" id="dlgWa" href="#" target="_blank" rel="noopener">__I_WA__Compartir por WhatsApp</a>
         <a class="btn btn-line" id="dlgExtra" href="../pronostico-2027.html" hidden>Ver calendario 2027</a>
@@ -309,9 +314,11 @@ const dia = n => DATA.dias.find(d => d.dia === n);
     const b = document.createElement("i"); b.className = "bulb";
     const x = (i+.5)/N, y = 14 + 13*Math.sin(x*Math.PI*4 + Math.PI/2*0) * 0 + (Math.abs(Math.sin(x*Math.PI*4))*14);
     b.style.left = (x*100)+"%"; b.style.top = (y+6)+"px"; b.style.color = cols[i%cols.length];
-    b.style.animationDelay = (-(i%7)*.45)+"s"; g.appendChild(b);
+    b.style.animationDelay = (-(3-i%3)*.5)+"s, "+(-(i%5)*.55)+"s"; g.appendChild(b);
   }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* Cada 9 s todas las luces destellan a la vez y luego vuelven a correr */
+  setInterval(() => { g.classList.add("flash"); setTimeout(() => g.classList.remove("flash"), 1700); }, 9000);
   const s = document.querySelector(".snow");
   for (let i=0;i<28;i++){
     const f = document.createElement("i"), z = 2 + Math.random()*3;
@@ -386,6 +393,7 @@ function abrir(n){
   const url = BASE+"?utm_source=whatsapp&utm_medium=social&utm_campaign=adviento#dia-"+n;
   document.getElementById("dlgWa").href = "https://wa.me/?text="+encodeURIComponent("🎁 Día "+n+" del Calendario de Adviento del Cumplimiento de CUMPLIFIX, S.C.: "+d.titulo+". Ábrelo aquí: "+url);
   document.getElementById("dlgExtra").hidden = n !== 1;
+  document.getElementById("dlgPdf").hidden = n !== 1;
   if (location.hash !== "#dia-"+n) history.replaceState(null, "", location.pathname + location.search + "#dia-"+n);
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0; dlg.querySelector(".dlg-body").scrollTop = 0;
