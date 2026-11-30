@@ -174,6 +174,11 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
 .accion{background:#FFF6C2;border-left:4px solid var(--oro);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .accion b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6B5600;margin-bottom:2px}
 .fund{font-size:14px;color:var(--muted);margin:0 0 18px}
+.regalo{margin:0 0 18px;padding:14px;border-radius:14px;background:var(--noche);color:#DCE3F7}
+.regalo figcaption{font-size:14px;margin-bottom:10px}
+.regalo figcaption b{display:block;color:var(--oro);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.regalo video{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:10px;background:#0B1430}
+.regalo small{display:block;font-size:11.5px;opacity:.7;margin-top:8px}
 .fund b{color:var(--ink)}
 .dlg-acc{display:flex;flex-wrap:wrap;gap:10px}
 .cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);
@@ -252,9 +257,15 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
       <ul id="dlgTip"></ul>
       <div class="accion"><b>Para tu área de cumplimiento</b><span id="dlgAcc"></span></div>
       <p class="fund" id="dlgF"></p>
+      <figure class="regalo" id="dlgRegalo" hidden>
+        <figcaption><b>🎁 Tu regalo de fin de año</b>Un mensaje de Aurelio Castro para ti y tu equipo. Dale ▶ y sube el volumen.</figcaption>
+        <video id="dlgVid" controls playsinline preload="none" width="720" height="720" poster="../assets/adviento/CUMPLIFIX_Adviento_regalo.jpg"></video>
+        <small>Música: «Fireside Chat», Bensound.com</small>
+      </figure>
       <div class="dlg-acc">
         <a class="btn btn-oro" id="dlgPdf" href="../assets/agenda-cumplifix-condusef-2027.pdf" download="AGENDA_DE_CUMPLIMIENTO_CUMPLIFIX_CONDUSEF_2027.pdf" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Descargar agenda 2027 (PDF)</a>
         <a class="btn btn-blue" id="dlgDl" href="#" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Descargar imagen</a>
+        <a class="btn btn-line" id="dlgVidDl" href="../assets/adviento/CUMPLIFIX_Adviento_regalo.mp4" download="CUMPLIFIX_Felices_fiestas_2026.mp4" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Descargar video</a>
         <a class="btn btn-wa" id="dlgWa" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Compartir por WhatsApp</a>
         <a class="btn btn-line" id="dlgExtra" href="../pronostico-2027.html" hidden>Ver calendario 2027</a>
       </div>
@@ -394,6 +405,12 @@ function abrir(n){
   document.getElementById("dlgWa").href = "https://wa.me/?text="+encodeURIComponent("🎁 Día "+n+" del Calendario de Adviento del Cumplimiento de CUMPLIFIX, S.C.: "+d.titulo+". Ábrelo aquí: "+url);
   document.getElementById("dlgExtra").hidden = n !== 1;
   document.getElementById("dlgPdf").hidden = n !== 1;
+  // Caja 24: el regalo es el video de felices fiestas (se carga solo al abrir esta caja)
+  const vid = document.getElementById("dlgVid");
+  document.getElementById("dlgRegalo").hidden = n !== 24;
+  document.getElementById("dlgVidDl").hidden = n !== 24;
+  if (n === 24 && !vid.getAttribute("src")) vid.src = IMG+"CUMPLIFIX_Adviento_regalo.mp4";
+  if (n !== 24) vid.pause();
   if (location.hash !== "#dia-"+n) history.replaceState(null, "", location.pathname + location.search + "#dia-"+n);
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0; dlg.querySelector(".dlg-body").scrollTop = 0;
@@ -402,6 +419,7 @@ grid.addEventListener("click", e => { const b = e.target.closest("[data-dia]"); 
 document.getElementById("dlgX").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 dlg.addEventListener("close", () => {
+  document.getElementById("dlgVid").pause();
   const n = (location.hash.match(/^#dia-(\d+)$/)||[])[1];
   history.replaceState(null, "", location.pathname + location.search);
   if (n) { const b = document.querySelector('[data-dia="'+n+'"]'); if (b) b.focus(); }
