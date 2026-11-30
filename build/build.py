@@ -167,6 +167,22 @@ def pagina_pronostico():
     return t.replace("__LOGO__", logo).replace("__FAVICON__", favicon)
 
 n27 = escribir("pronostico-2027.html", pagina_pronostico())
+
+# ---------------------------------------------------------------------------
+# Calendario de Adviento del Cumplimiento 2026: página propia en /adviento/.
+# El sitio es estático, así que los 24 tips viajan en el JSON, pero cada caja
+# sólo se pinta abierta a partir de su fecha (America/Mexico_City).
+# ---------------------------------------------------------------------------
+_ic = json.loads(leer("adviento-iconos.json"))
+def _svg(n):
+    return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + _ic[n] + '</svg>'
+_adv = json.loads(leer("adviento.json"))
+assert len(_adv["dias"]) == 24 and all(d["icono"] in _ic for d in _adv["dias"]), "Falta un día o un ícono del Adviento"
+nadv = escribir("adviento/index.html", leer("adviento.src.html")
+                .replace("__ADVIENTO__", json.dumps(_adv, ensure_ascii=False, separators=(",", ":")))
+                .replace("__ICONOS__", json.dumps(_ic, ensure_ascii=False, separators=(",", ":")))
+                .replace("__I_DOWNLOAD__", _svg("download")).replace("__I_WA__", _svg("message-circle"))
+                .replace("__LOGO__", logo).replace("__FAVICON__", favicon))
 # El aviso de privacidad vive en cumplifix.com (apartado XI); aviso-de-privacidad.html solo redirige.
 # Si se activa analyticsToken, hay que describir la medición en ese apartado antes de publicar.
 # El aviso de privacidad debe describir lo que el sitio realmente hace. El texto del
@@ -202,11 +218,14 @@ escribir("sitemap.xml",
          '<lastmod>{0}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>\n'
          '  <url><loc>https://agenda.cumplifix.com/pronostico-2027.html</loc>'
          '<lastmod>{0}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n'
+         '  <url><loc>https://agenda.cumplifix.com/adviento/</loc>'
+         '<lastmod>{0}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n'
          '</urlset>\n'.format(hoy.isoformat()))
 
 d = json.loads(datos)
 print("index.html                 {:>7,} bytes".format(n1))
 print("pronostico-2027.html       {:>7,} bytes".format(n27))
+print("adviento/index.html        {:>7,} bytes".format(nadv))
 print("aviso-de-privacidad.html   {:>7,} bytes".format(n2))
 print("CNAME · .nojekyll · robots.txt · sitemap.xml  escritos")
 print("dataset: {} meses · {} obligaciones · {} sectores · {} sistemas".format(

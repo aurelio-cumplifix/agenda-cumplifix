@@ -684,6 +684,9 @@ h1,h2,h3{letter-spacing:-.025em}
 .navlinks{gap:26px;font-size:14px;font-weight:500}
 .navlinks a{color:var(--ink);opacity:.78}
 .navlinks a:hover{color:var(--ink);opacity:1}
+.navlinks a.nav-adv{opacity:1;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.navlinks a.nav-adv[hidden]{display:none}
+.navlinks a.nav-adv::before{content:"";width:8px;height:8px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 3px #FFE3E4}
 .navcta{background:var(--blue);color:#fff;border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px}
 .navcta:hover{background:var(--blue-d);box-shadow:none}
 .navcta{white-space:nowrap}.cta-short{display:none}
@@ -867,6 +870,7 @@ h1,h2,h3{letter-spacing:-.025em}
     <a href="https://cumplifix.com/#servicios">Servicios</a>
     <a href="https://cumplifix.com/recursos/multas-condusef/">Guía de multas</a>
     <a href="pronostico-2027.html">Calendario 2027</a>
+    <a class="nav-adv" href="adviento/" hidden>Adviento</a>
   </div>
   <button class="navmenu" type="button" aria-expanded="false" aria-label="Abrir menú"><i></i><span class="navmenu-t">Menú</span></button>
   <a class="navcta" href="#contacto" aria-label="Agenda 20 minutos">Agenda 20<span class="cta-long">&nbsp;minutos</span><span class="cta-short">&nbsp;min</span></a>
@@ -1365,6 +1369,8 @@ function partesMX(d){
   return {fecha:g("year")+"-"+g("month")+"-"+g("day"), h:+g("hour"), m:+g("minute"), s:+g("second")};
 }
 const HOY = (window.__FECHA_SIMULADA || partesMX().fecha);
+/* Acceso al Calendario de Adviento: visible del 25 de noviembre al 6 de enero */
+(function(){const l=document.querySelector(".nav-adv");if(l&&HOY>="2026-11-25"&&HOY<="2027-01-06")l.hidden=false;})();
 const INHAB = new Set(DATA.inhabiles);
 const INHAB_MOT = {}; (DATA.meta.inhabiles_detalle||[]).forEach(x=>INHAB_MOT[x.fecha]=x.motivo);
 const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];

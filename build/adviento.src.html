@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de Adviento del Cumplimiento | CUMPLIFIX, S.C.</title>
+<meta name="description" content="24 tips de cumplimiento CONDUSEF, uno cada día del 1 al 24 de diciembre. Abre tu caja y compártela con tu equipo.">
+<meta name="author" content="CUMPLIFIX, S.C.">
+<meta name="theme-color" content="#0B1430">
+<link rel="icon" href="__FAVICON__">
+<link rel="canonical" href="https://agenda.cumplifix.com/adviento/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CUMPLIFIX, S.C.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://agenda.cumplifix.com/adviento/">
+<meta property="og:title" content="Calendario de Adviento del Cumplimiento | CUMPLIFIX, S.C.">
+<meta property="og:description" content="24 tips de cumplimiento CONDUSEF, uno cada día del 1 al 24 de diciembre. Abre tu caja y compártela con tu equipo.">
+<meta property="og:image" content="https://agenda.cumplifix.com/assets/adviento/web/og-adviento.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="Calendario de Adviento del Cumplimiento de CUMPLIFIX, S.C.: 24 cajas del 1 al 24 de diciembre">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calendario de Adviento del Cumplimiento | CUMPLIFIX, S.C.">
+<meta name="twitter:description" content="24 tips de cumplimiento CONDUSEF, uno cada día del 1 al 24 de diciembre. Abre tu caja y compártela con tu equipo.">
+<meta name="twitter:image" content="https://agenda.cumplifix.com/assets/adviento/web/og-adviento.jpg">
+<link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/raleway-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('../assets/fonts/inter-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url('../assets/fonts/inter-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Raleway';font-style:normal;font-weight:700;font-display:swap;src:url('../assets/fonts/raleway-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Raleway';font-style:normal;font-weight:800;font-display:swap;src:url('../assets/fonts/raleway-latin-800-normal.woff2') format('woff2')}
+:root{
+  --noche:#0B1430; --noche2:#0F1D4D; --oro:#FFD700; --blue:#1C46DC; --sky:#38B6FF;
+  --txt:#F5F7FF; --txt2:#C9D3F2; --ink:#0B1430; --muted:#4A5675; --line:#E4E6EE;
+  --fd:'Raleway','Segoe UI',system-ui,-apple-system,sans-serif;
+  --fb:'Inter','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--txt);font-family:var(--fb);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden;
+  background:linear-gradient(180deg,var(--noche) 0%,var(--noche2) 55%,#13256A 100%);background-color:var(--noche)}
+a{color:var(--sky)}
+img{max-width:100%;display:block}
+button{font-family:var(--fb)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:20px;padding-right:20px;position:relative;z-index:2}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Barra */
+.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--fd);font-weight:800;font-size:18px;letter-spacing:.01em}
+.brand img{width:40px;height:40px;border-radius:50%;background:#fff}
+.toplink{color:var(--txt);text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+.toplink:hover{background:rgba(255,255,255,.08)}
+.brand,.toplink{white-space:nowrap}
+.tl-s{display:none}
+@media(max-width:420px){.brand{font-size:16px;gap:8px}.brand img{width:34px;height:34px}.toplink{padding:8px 12px;font-size:13px}.tl-l{display:none}.tl-s{display:inline}}
+
+/* Guirnalda */
+.garland{position:relative;z-index:1;height:64px;margin-top:4px;overflow:hidden;pointer-events:none}
+.garland svg{position:absolute;left:0;top:0;width:100%;height:64px}
+.bulb{position:absolute;top:0;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  box-shadow:0 0 10px 2px currentColor;background:currentColor;animation:tw 3.2s ease-in-out infinite}
+.bulb::before{content:"";position:absolute;top:-5px;left:3px;width:6px;height:6px;border-radius:2px;background:#2B4A3A}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* Nieve */
+.snow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,105vh,0)}}
+
+/* Encabezado */
+.hero{text-align:center;padding:8px 0 22px}
+.eyebrow{color:var(--oro);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+h1{font-family:var(--fd);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:10px auto 10px;
+  font-size:clamp(30px,5.4vw,54px);max-width:16ch;color:#fff}
+.sub{color:var(--txt2);font-size:clamp(16px,2.2vw,20px);margin:0 auto;max-width:40ch}
+.estado{margin:22px auto 0;display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 16px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 18px;max-width:100%}
+.estado p{margin:0;color:var(--txt);font-size:15px}
+.estado b{color:#fff}
+.cd{display:flex;gap:8px}
+.cd div{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 10px;min-width:58px;text-align:center}
+.cd b{display:block;font-family:var(--fd);font-size:24px;line-height:1.1}
+.cd span{font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.08em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;
+  font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-oro{background:var(--oro);color:var(--ink)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid #C9CFE0}
+.btn-wa{background:#128C4B;color:#fff}
+.btn .i{width:20px;height:20px}
+
+/* Cuadrícula */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 28px;padding:0;list-style:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.caja{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:132px;
+  padding:14px 16px 14px;border-radius:16px;border:0;color:#fff;text-align:left;cursor:pointer;overflow:hidden;
+  background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.25);
+  transition:transform .2s ease,box-shadow .2s ease}
+.caja:hover{transform:translateY(-2px)}
+.caja .n{font-family:var(--fd);font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em;position:relative;z-index:1}
+/* Cerrada: listón dorado en cruz y moño con el número */
+.caja.cerrada{align-items:center;justify-content:center;text-align:center;gap:8px}
+.caja.cerrada::before,.caja.cerrada::after{content:"";position:absolute;background:var(--oro);opacity:.95}
+.caja.cerrada::before{left:50%;top:0;bottom:0;width:16px;transform:translateX(-50%)}
+.caja.cerrada::after{top:42%;left:0;right:0;height:16px;transform:translateY(-50%)}
+.caja.cerrada .n{background:var(--noche);border-radius:12px;padding:6px 12px;font-size:28px;margin-top:6px}
+.caja.cerrada .abre{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;
+  background:rgba(11,20,48,.82);border-radius:999px;padding:4px 10px}
+.caja.cerrada .abre .i{width:14px;height:14px}
+/* Abierta */
+.caja.abierta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(180deg,rgba(8,14,40,0),rgba(8,14,40,.38))}
+.caja.abierta .ic{position:absolute;top:14px;right:14px;z-index:1}
+.caja.abierta .ic .i{width:30px;height:30px}
+.caja.abierta .lbl{position:relative;z-index:1;font-weight:700;font-size:16px;line-height:1.25;margin-top:18px}
+/* Hoy */
+.caja.hoy{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 0 0 3px var(--oro),0 0 28px 6px rgba(255,215,0,.45)}
+.tag-hoy{position:absolute;top:12px;right:12px;z-index:2;background:var(--oro);color:var(--ink);font-size:12px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.caja.abierta.hoy .ic{top:42px}
+@media(max-width:600px){.caja{min-height:118px;padding:12px}.caja .n{font-size:28px}.caja.abierta .lbl{font-size:15px}
+  .caja.abierta .ic .i{width:26px;height:26px}}
+
+/* Aviso de fecha */
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:#fff;color:var(--ink);
+  border-radius:14px;padding:12px 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-weight:600;max-width:calc(100% - 32px);text-align:center}
+
+/* Remate y pie */
+.remate{background:#fff;color:var(--ink);border-radius:20px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between;gap:16px;margin-bottom:32px}
+.remate h2{font-family:var(--fd);font-weight:800;font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.remate p{margin:0;color:var(--muted)}
+.remate .acc{display:flex;flex-wrap:wrap;gap:10px}
+.pie{position:relative;z-index:2;background:#070D22;color:var(--txt2);font-size:14px;padding:22px 0}
+.pie .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+.pie b{color:#fff;font-family:var(--fd)}
+.pie a{color:var(--txt);text-decoration:none}
+.pie a:hover{text-decoration:underline}
+.pie .leg{width:100%;font-size:12.5px;color:#9AA6C8}
+
+/* Ventana */
+dialog{border:0;padding:0;border-radius:20px;max-width:980px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);
+  color:var(--ink);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,9,25,.78)}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.dlg-img{background:var(--noche);display:flex;align-items:center}
+.dlg-img img{width:100%;height:auto;aspect-ratio:4/5}
+.dlg-body{padding:26px 28px 24px;overflow:auto;max-height:calc(100dvh - 32px)}
+.dlg-k{color:var(--blue);font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+.dlg-body h2{font-family:var(--fd);font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-.015em;margin:8px 0 14px}
+.dlg-body ul{margin:0 0 16px;padding:0;list-style:none}
+.dlg-body li{position:relative;padding-left:28px;margin-bottom:10px}
+.dlg-body li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--c,#1C46DC)}
+.dlg-body li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.accion{background:#FFF6C2;border-left:4px solid var(--oro);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.accion b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6B5600;margin-bottom:2px}
+.fund{font-size:14px;color:var(--muted);margin:0 0 18px}
+.fund b{color:var(--ink)}
+.dlg-acc{display:flex;flex-wrap:wrap;gap:10px}
+.cerrar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);
+  color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:2}
+.nota{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+@media(max-width:760px){
+  .dlg{grid-template-columns:1fr}
+  .dlg-img img{max-height:52vh;width:auto;margin:0 auto}
+  .dlg-body{max-height:none;padding:20px}
+  dialog{overflow:auto}
+  .dlg-body h2{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .snow{display:none}
+}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<header class="wrap top">
+  <a class="brand" href="https://cumplifix.com/" aria-label="CUMPLIFIX, S.C., ir a cumplifix.com"><img src="__LOGO__" alt="" width="40" height="40">CUMPLIFIX, S.C.</a>
+  <a class="toplink" href="../" aria-label="Agenda CONDUSEF 2026"><span class="tl-l">Agenda CONDUSEF 2026</span><span class="tl-s">Agenda 2026</span></a>
+</header>
+<div class="garland" aria-hidden="true"></div>
+
+<main>
+  <section class="wrap hero">
+    <div class="eyebrow">1 al 24 de diciembre</div>
+    <h1>Calendario de Adviento del Cumplimiento</h1>
+    <p class="sub">24 tips de cumplimiento que no debes dejar pasar</p>
+    <div class="estado" id="estado" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap" aria-labelledby="t-cajas">
+    <h2 id="t-cajas" class="sr">Las 24 cajas</h2>
+    <ol class="grid" id="grid"></ol>
+
+    <div class="remate">
+      <div>
+        <h2>¿Quieres empezar 2027 en regla?</h2>
+        <p>Revisamos contigo tus validaciones, el REUNE y tus contratos antes de enero.</p>
+      </div>
+      <div class="acc">
+        <a class="btn btn-blue" href="../?utm_source=adviento&amp;utm_medium=web&amp;utm_campaign=adviento#contacto">Agenda 20 minutos</a>
+        <a class="btn btn-wa" id="waContacto" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div><b>CUMPLIFIX, S.C.</b> · Cumple tus metas, nosotros tu cumplimiento</div>
+    <div><a href="mailto:info@cumplifix.com">info@cumplifix.com</a> · <a href="https://wa.me/525571462367" target="_blank" rel="noopener">55 7146 2367</a> · <a href="https://www.cumplifix.com/">www.cumplifix.com</a></div>
+    <div class="leg">Contenido informativo basado en la Disposición de carácter general en materia de registros ante la CONDUSEF; no constituye opinión legal. CUMPLIFIX, S.C. no está afiliada a la CONDUSEF. <a href="../aviso-de-privacidad.html">Aviso de privacidad</a></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <button class="cerrar" type="button" id="dlgX" aria-label="Cerrar"></button>
+  <div class="dlg">
+    <div class="dlg-img"><img id="dlgImg" alt="" width="1080" height="1350"></div>
+    <div class="dlg-body">
+      <div class="dlg-k" id="dlgK"></div>
+      <h2 id="dlgT"></h2>
+      <ul id="dlgTip"></ul>
+      <div class="accion"><b>Para tu área de cumplimiento</b><span id="dlgAcc"></span></div>
+      <p class="fund" id="dlgF"></p>
+      <div class="dlg-acc">
+        <a class="btn btn-blue" id="dlgDl" href="#" download>__I_DOWNLOAD__Descargar imagen</a>
+        <a class="btn btn-wa" id="dlgWa" href="#" target="_blank" rel="noopener">__I_WA__Compartir por WhatsApp</a>
+        <a class="btn btn-line" id="dlgExtra" href="../pronostico-2027.html" hidden>Ver calendario 2027</a>
+      </div>
+      <p class="nota">Contenido informativo; no constituye opinión legal.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+const DATA = __ADVIENTO__;
+const ICON = __ICONOS__;
+const PAL = ["#E5484D","#2FA36B","#1C46DC","#D9558E"];
+const WA = "525571462367";
+const BASE = "https://agenda.cumplifix.com/adviento/";
+const IMG = "../assets/adviento/";
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+function svg(n, cls){ return '<svg class="i'+(cls?" "+cls:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICON[n]||"")+'</svg>'; }
+function color(n){ return PAL[((n-1) + Math.floor((n-1)/4)) % 4]; }
+function dd(n){ return (n<10?"0":"")+n; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
+
+/* Fecha y hora en la Ciudad de México, sin importar la zona del visitante.
+   Prueba: ?preview=AAAA-MM-DD sólo funciona en localhost (el sitio es estático y
+   no hay variables de entorno en producción); window.__FECHA_SIMULADA para Playwright. */
+function ahoraMX(){
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+  const q = new URLSearchParams(location.search).get("preview");
+  const sim = window.__FECHA_SIMULADA || (local && q && /^\d{4}-\d{2}-\d{2}$/.test(q) ? q : null);
+  if (sim) return {fecha: sim, ms: Date.parse(sim + "T12:00:00-06:00"), sim: true};
+  const p = {};
+  new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City",year:"numeric",month:"2-digit",day:"2-digit"})
+    .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+  return {fecha: p.year+"-"+p.month+"-"+p.day, ms: Date.now(), sim: false};
+}
+// La CDMX no tiene horario de verano desde 2022: 00:00 del 1 de diciembre = 06:00 UTC.
+const INICIO_MS = Date.UTC(2026, 11, 1, 6, 0, 0);
+const AHORA = ahoraMX();
+function abiertoHasta(){
+  const f = AHORA.fecha;
+  if (f < "2026-12-01") return 0;
+  if (f > "2026-12-24") return 24;
+  return parseInt(f.slice(8), 10);
+}
+const ABIERTAS = abiertoHasta();
+const HOY = (AHORA.fecha >= "2026-12-01" && AHORA.fecha <= "2026-12-24") ? ABIERTAS : 0;
+const dia = n => DATA.dias.find(d => d.dia === n);
+
+/* Guirnalda y nieve (decorativas) */
+(function(){
+  const g = document.querySelector(".garland"), w = 1200, cols = ["#E5484D","#FFD700","#2FA36B","#38B6FF","#D9558E"];
+  g.innerHTML = '<svg viewBox="0 0 '+w+' 64" preserveAspectRatio="none"><path d="M0 14 Q 150 44 300 18 T 600 18 T 900 18 T 1200 14" fill="none" stroke="#2B4A3A" stroke-width="2.5"/></svg>';
+  const N = 26;
+  for (let i=0;i<N;i++){
+    const b = document.createElement("i"); b.className = "bulb";
+    const x = (i+.5)/N, y = 14 + 13*Math.sin(x*Math.PI*4 + Math.PI/2*0) * 0 + (Math.abs(Math.sin(x*Math.PI*4))*14);
+    b.style.left = (x*100)+"%"; b.style.top = (y+6)+"px"; b.style.color = cols[i%cols.length];
+    b.style.animationDelay = (-(i%7)*.45)+"s"; g.appendChild(b);
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const s = document.querySelector(".snow");
+  for (let i=0;i<28;i++){
+    const f = document.createElement("i"), z = 2 + Math.random()*3;
+    f.style.left = (Math.random()*100)+"%"; f.style.width = f.style.height = z+"px";
+    f.style.opacity = (.25 + Math.random()*.4).toFixed(2);
+    f.style.animationDuration = (14 + Math.random()*16)+"s"; f.style.animationDelay = (-Math.random()*30)+"s";
+    s.appendChild(f);
+  }
+})();
+
+/* Cajas */
+const grid = document.getElementById("grid");
+grid.innerHTML = DATA.dias.map(d => {
+  const n = d.dia, abierta = n <= ABIERTAS, hoy = n === HOY;
+  const cls = "caja " + (abierta ? "abierta" : "cerrada") + (hoy ? " hoy" : "");
+  const hoyTag = hoy ? '<span class="tag-hoy">Hoy</span>' : "";
+  if (!abierta) {
+    return '<li id="dia-'+n+'"><button type="button" class="'+cls+'" style="--c:'+color(n)+'" data-dia="'+n+'" aria-label="Caja '+n+', cerrada. Se abre el '+n+' de diciembre">'+
+      hoyTag+'<span class="n">'+n+'</span><span class="abre">'+svg("lock")+'Se abre el '+n+' de diciembre</span></button></li>';
+  }
+  return '<li id="dia-'+n+'"><button type="button" class="'+cls+'" style="--c:'+color(n)+'" data-dia="'+n+'" aria-haspopup="dialog" aria-label="Caja '+n+(hoy?", hoy":"")+': '+esc(d.corto)+'">'+
+    hoyTag+'<span class="n">'+n+'</span><span class="ic">'+svg(d.icono)+'</span><span class="lbl">'+esc(d.corto)+'</span></button></li>';
+}).join("");
+
+/* Estado: cuenta regresiva, caja de hoy o calendario completo */
+const estado = document.getElementById("estado");
+if (ABIERTAS === 0) {
+  estado.innerHTML = '<p><b>La primera caja se abre el 1 de diciembre.</b></p><div class="cd" role="timer" aria-label="Tiempo para la primera caja"></div>';
+  const cd = estado.querySelector(".cd");
+  const pinta = () => {
+    let s = Math.max(0, Math.floor((INICIO_MS - (AHORA.sim ? AHORA.ms : Date.now()))/1000));
+    if (s === 0 && !AHORA.sim) { location.reload(); return; }
+    const u = [["días",Math.floor(s/86400)],["horas",Math.floor(s%86400/3600)],["min",Math.floor(s%3600/60)],["seg",s%60]];
+    cd.innerHTML = u.map(x => '<div><b>'+dd(x[1])+'</b><span>'+x[0]+'</span></div>').join("");
+  };
+  pinta(); if (!AHORA.sim) setInterval(pinta, 1000);
+} else if (ABIERTAS < 24 || AHORA.fecha === "2026-12-24") {
+  const d = dia(HOY || ABIERTAS);
+  estado.innerHTML = '<p>'+(HOY ? '<b>Hoy se abrió la caja '+HOY+':</b> ' : '<b>Última caja abierta:</b> ')+esc(d.titulo)+'</p>'+
+    '<a class="btn btn-oro" href="#dia-'+d.dia+'">Abrir la caja '+d.dia+'</a>' +
+    (ABIERTAS === 24 ? '<a class="btn btn-oro" href="'+IMG+'CUMPLIFIX_Adviento_calendario_completo.jpg" download>'+svg("download")+'Descargar el calendario completo</a>' : '');
+} else {
+  estado.innerHTML = '<p><b>Las 24 cajas están abiertas.</b> Guárdalo y compártelo con tu equipo.</p>'+
+    '<a class="btn btn-oro" href="'+IMG+'CUMPLIFIX_Adviento_calendario_completo.jpg" download>'+svg("download")+'Descargar el calendario completo</a>';
+}
+
+/* WhatsApp de contacto */
+document.getElementById("waContacto").href = "https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, vengo del Calendario de Adviento del Cumplimiento de CUMPLIFIX, S.C. y me gustaría revisar mi cumplimiento.");
+
+/* Ventana */
+const dlg = document.getElementById("dlg");
+document.getElementById("dlgX").innerHTML = svg("x");
+let aviso;
+function avisar(t){
+  if (!aviso){ aviso = document.createElement("div"); aviso.className = "aviso"; aviso.setAttribute("role","status"); document.body.appendChild(aviso); }
+  aviso.textContent = t; aviso.hidden = false; clearTimeout(aviso._t); aviso._t = setTimeout(() => aviso.hidden = true, 4200);
+}
+function abrir(n){
+  const d = dia(n); if (!d) return;
+  if (n > ABIERTAS) { if (dlg.open) dlg.close(); avisar("La caja "+n+" se abre el "+n+" de diciembre. ¡Vuelve ese día!"); return; }
+  const f = "CUMPLIFIX_Adviento_dia_"+dd(n);
+  dlg.style.setProperty("--c", color(n));
+  const img = document.getElementById("dlgImg");
+  img.src = IMG+"web/"+f+".webp"; img.alt = "Día "+n+": "+d.titulo;
+  document.getElementById("dlgK").textContent = "Tip de cumplimiento · Día "+n+" de 24";
+  document.getElementById("dlgT").textContent = d.titulo;
+  document.getElementById("dlgTip").innerHTML = d.tip.map(t => "<li>"+esc(t)+"</li>").join("");
+  document.getElementById("dlgAcc").textContent = d.accion;
+  const fu = /^Arts?\./.test(d.fundamento) ? "Disposición en materia de registros ante la CONDUSEF, "+d.fundamento.replace(/^A/,"a") : d.fundamento;
+  document.getElementById("dlgF").innerHTML = (/^Arts?\./.test(d.fundamento) ? "<b>Fundamento:</b> " : "") + esc(fu);
+  const dl = document.getElementById("dlgDl"); dl.href = IMG+f+".jpg"; dl.setAttribute("download", f+".jpg");
+  const url = BASE+"?utm_source=whatsapp&utm_medium=social&utm_campaign=adviento#dia-"+n;
+  document.getElementById("dlgWa").href = "https://wa.me/?text="+encodeURIComponent("🎁 Día "+n+" del Calendario de Adviento del Cumplimiento de CUMPLIFIX, S.C.: "+d.titulo+". Ábrelo aquí: "+url);
+  document.getElementById("dlgExtra").hidden = n !== 1;
+  if (location.hash !== "#dia-"+n) history.replaceState(null, "", location.pathname + location.search + "#dia-"+n);
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0; dlg.querySelector(".dlg-body").scrollTop = 0;
+}
+grid.addEventListener("click", e => { const b = e.target.closest("[data-dia]"); if (b) abrir(+b.dataset.dia); });
+document.getElementById("dlgX").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener("close", () => {
+  const n = (location.hash.match(/^#dia-(\d+)$/)||[])[1];
+  history.replaceState(null, "", location.pathname + location.search);
+  if (n) { const b = document.querySelector('[data-dia="'+n+'"]'); if (b) b.focus(); }
+});
+function porHash(){
+  const m = location.hash.match(/^#dia-(\d{1,2})$/); if (!m) return;
+  const n = +m[1]; if (n < 1 || n > 24) return;
+  const b = document.querySelector('[data-dia="'+n+'"]'); if (b) b.scrollIntoView({block:"center"});
+  abrir(n);
+}
+window.addEventListener("hashchange", porHash);
+porHash();
+})();
+</script>
+</body>
+</html>
