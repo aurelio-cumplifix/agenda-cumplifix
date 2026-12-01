@@ -185,6 +185,11 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
 .extra ul{margin:0;padding-left:18px}
 .extra p{margin:8px 0 0;color:var(--muted)}
 @media(max-width:600px){.extra .g{grid-template-columns:1fr}}
+.regalo-pdf{margin:0 0 18px;padding:16px;border-radius:14px;background:var(--noche);color:#DCE3F7;border:2px solid var(--oro)}
+.regalo-pdf .k{display:block;color:var(--oro);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.regalo-pdf strong{display:block;color:#fff;font-family:var(--fd);font-weight:800;font-size:20px;line-height:1.2;margin-bottom:6px}
+.regalo-pdf p{margin:0 0 12px;font-size:14.5px}
+.regalo-pdf .btn{width:100%}
 .regalo{margin:0 0 18px;padding:14px;border-radius:14px;background:var(--noche);color:#DCE3F7}
 .regalo figcaption{font-size:14px;margin-bottom:10px}
 .regalo figcaption b{display:block;color:var(--oro);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
@@ -263,6 +268,12 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
   <div class="dlg">
     <div class="dlg-img"><img id="dlgImg" alt="" width="1080" height="1350"></div>
     <div class="dlg-body">
+      <div class="regalo-pdf" id="dlgRegaloPdf" hidden>
+        <span class="k">🎁 Tu regalo de hoy</span>
+        <strong>Agenda de Cumplimiento CONDUSEF 2027</strong>
+        <p>PDF gratis de 16 hojas: días inhábiles, ventanas de validación y las obligaciones de cada mes, con su fundamento y la sanción mínima.</p>
+        <a class="btn btn-oro" id="dlgPdf" href="../assets/agenda-cumplifix-condusef-2027.pdf" download="AGENDA_DE_CUMPLIMIENTO_CUMPLIFIX_CONDUSEF_2027.pdf">__I_DOWNLOAD__Descargar mi agenda 2027</a>
+      </div>
       <div class="dlg-k" id="dlgK"></div>
       <h2 id="dlgT"></h2>
       <ul id="dlgTip"></ul>
@@ -276,7 +287,6 @@ dialog::backdrop{background:rgba(5,9,25,.78)}
         <small>Música: «Fireside Chat», Bensound.com</small>
       </figure>
       <div class="dlg-acc">
-        <a class="btn btn-oro" id="dlgPdf" href="../assets/agenda-cumplifix-condusef-2027.pdf" download="AGENDA_DE_CUMPLIMIENTO_CUMPLIFIX_CONDUSEF_2027.pdf" hidden>__I_DOWNLOAD__Descargar agenda 2027 (PDF)</a>
         <a class="btn btn-blue" id="dlgDl" href="#" download>__I_DOWNLOAD__Descargar imagen</a>
         <a class="btn btn-line" id="dlgVidDl" href="../assets/adviento/CUMPLIFIX_Adviento_regalo.mp4" download="CUMPLIFIX_Felices_fiestas_2026.mp4" hidden>__I_DOWNLOAD__Descargar video</a>
         <a class="btn btn-wa" id="dlgWa" href="#" target="_blank" rel="noopener">__I_WA__Compartir por WhatsApp</a>
@@ -429,7 +439,7 @@ function abrir(n){
   if (d.extra) lista.innerHTML = "<h3>"+esc(d.extra.titulo)+"</h3><div class=\"g\">"+d.extra.grupos.map(g => "<div><b>"+esc(g.t)+"</b><ul>"+g.items.map(i => "<li>"+esc(i)+"</li>").join("")+"</ul></div>").join("")+"</div>"+(d.extra.nota ? "<p>"+esc(d.extra.nota)+"</p>" : "");
   document.getElementById("dlgWa").href = "https://wa.me/?text="+encodeURIComponent("🎁 Día "+n+" del Calendario de Adviento del Cumplimiento de CUMPLIFIX, S.C.: "+d.titulo+". Ábrelo aquí: "+url);
   document.getElementById("dlgExtra").hidden = n !== 1;
-  document.getElementById("dlgPdf").hidden = n !== 1;
+  document.getElementById("dlgRegaloPdf").hidden = n !== 1;
   // Caja 24: el regalo es el video de felices fiestas (se carga solo al abrir esta caja)
   const vid = document.getElementById("dlgVid");
   document.getElementById("dlgRegalo").hidden = n !== 24;
